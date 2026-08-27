@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Plan d'accès · Chez Renata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #F1EBE0; }
+  #map { position: absolute; inset: 0; background: #F1EBE0; font-family: 'Space Mono', monospace; }
+  /* rendu croquis : trait d'encre sur papier */
+  .leaflet-tile-pane { filter: grayscale(0.72) contrast(1.06) brightness(1.03) sepia(0.3) saturate(0.85); opacity: 1; }
+  .leaflet-container { background: #F1EBE0; outline: none; }
+  .leaflet-control-attribution { background: rgba(241,235,224,0.82) !important; font-family: 'Space Mono', monospace; font-size: 8.5px !important; letter-spacing: 0.06em; color: #6E675B !important; }
+  .leaflet-control-attribution a { color: #8E2C33 !important; }
+  .cr-zoom { position: absolute; right: 12px; bottom: 34px; z-index: 500; display: flex; flex-direction: column; gap: 6px; }
+  .cr-zoom button, .cr-zoom a { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; padding: 0; font-family: 'Space Mono', monospace; font-size: 15px; color: #17140F; background: rgba(241,235,224,0.94); border: 1px solid rgba(23,20,15,0.3); border-radius: 999px; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+  .cr-zoom a { text-decoration: none; font-size: 13px; }
+  .cr-zoom button:hover, .cr-zoom a:hover { background: #E6DECF; border-color: #17140F; }
+  .cr-pin { position: relative; }
+  .cr-pin i { position: absolute; left: 50%; top: 50%; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: #8E2C33; box-shadow: 0 0 0 4px rgba(142,44,51,0.22); }
+  .cr-pin b { position: absolute; left: 16px; top: -9px; white-space: nowrap; font-family: 'Space Mono', monospace; font-weight: 400; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #8E2C33; background: rgba(241,235,224,0.9); padding: 3px 6px; }
+  .cr-gare { position: relative; }
+  .cr-gare i { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 2px; border: 1.5px solid #2C4A3B; background: #F1EBE0; }
+  .cr-gare b { position: absolute; left: 12px; top: -8px; white-space: nowrap; font-family: 'Space Mono', monospace; font-weight: 400; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #2C4A3B; background: rgba(241,235,224,0.9); padding: 2px 5px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="cr-zoom">
+  <button id="cr-in" aria-label="Zoomer">+</button>
+  <button id="cr-out" aria-label="Dézoomer">−</button>
+  <a id="cr-big" href="https://www.google.com/maps/search/?api=1&amp;query=Chez+Renata%2C+3+B+rue+Edouard+Cornefert%2C+93600+Aulnay-sous-Bois" target="_blank" rel="noreferrer" title="Ouvrir dans Google Maps" aria-label="Ouvrir dans Google Maps">↗</a>
+</div>
+<script>
+  var RESTO = [48.930947, 2.494457];  // 3 B rue Edouard Cornefert — relevé sur la façade par le client
+  var GARE  = [48.9317732, 2.4940414]; // gare d'Aulnay-sous-Bois (RER B), pl. du Général de Gaulle
+  var map = L.map('map', { zoomControl: false, attributionControl: true, minZoom: 13, maxZoom: 19, scrollWheelZoom: true }).setView(RESTO, 17);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors', maxZoom: 19 }).addTo(map);
+  L.polyline([GARE, [48.931420, 2.494610], RESTO], { color: '#8E2C33', weight: 2, opacity: 0.85, dashArray: '5 7' }).addTo(map);
+  L.marker(GARE, { icon: L.divIcon({ className: 'cr-gare', html: '<i></i><b>Gare · RER B</b>', iconSize: [0, 0] }), keyboard: false }).addTo(map);
+  L.marker(RESTO, { icon: L.divIcon({ className: 'cr-pin', html: '<i></i><b>Chez Renata · 3 B</b>', iconSize: [0, 0] }), keyboard: false }).addTo(map);
+  document.getElementById('cr-in').addEventListener('click', function () { map.zoomIn(); });
+  document.getElementById('cr-out').addEventListener('click', function () { map.zoomOut(); });
+</script>
+</body>
+</html>
